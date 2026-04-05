@@ -1,0 +1,23 @@
+name: high_wind
+description: "Mission execution under strong wind disturbance"
+num_agents: 20
+timeout_s: 300
+
+mission:
+  description: "Grid search with 15 m/s sustained wind and gusts"
+  waypoints:
+    - {lat: -35.3620, lon: 149.1640, alt: 25.0}
+    - {lat: -35.3630, lon: 149.1655, alt: 25.0}
+    - {lat: -35.3640, lon: 149.1640, alt: 25.0}
+    - {lat: -35.3640, lon: 149.1655, alt: 25.0}
+    - {lat: -35.3650, lon: 149.1640, alt: 25.0}
+
+success_criteria:
+  min_completion_rate: 0.85
+  distribution: partition
+
+environment:
+  wind_speed_ms: 15.0
+  wind_direction_deg: 225
+  wind_gust_ms: 5.0
+  turbulence_intensity: 0.3

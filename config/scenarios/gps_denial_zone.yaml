@@ -1,0 +1,24 @@
+name: gps_denial_zone
+description: "GPS blackout over target area affecting 5 drones"
+num_agents: 20
+timeout_s: 300
+
+mission:
+  description: "Waypoint mission where GPS denied for drones entering target zone"
+  waypoints:
+    - {lat: -35.3625, lon: 149.1645, alt: 30.0}
+    - {lat: -35.3635, lon: 149.1655, alt: 30.0}
+    - {lat: -35.3645, lon: 149.1665, alt: 30.0}
+
+fault_events:
+  - type: gps
+    trigger_time_s: 45
+    duration_s: 90
+    target_agents: [3, 7, 10, 14, 18]
+    severity: high
+    params:
+      mode: denial
+
+success_criteria:
+  min_completion_rate: 0.80
+  distribution: all

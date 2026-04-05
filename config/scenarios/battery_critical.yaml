@@ -1,0 +1,25 @@
+name: battery_critical
+description: "3 drones experience accelerated battery drain"
+num_agents: 20
+timeout_s: 300
+
+mission:
+  description: "Delivery mission with battery faults on 3 drones"
+  waypoints:
+    - {lat: -35.3620, lon: 149.1645, alt: 28.0}
+    - {lat: -35.3635, lon: 149.1660, alt: 28.0}
+    - {lat: -35.3650, lon: 149.1645, alt: 28.0}
+
+fault_events:
+  - type: battery
+    trigger_time_s: 20
+    duration_s: -1
+    target_agents: [4, 11, 17]
+    severity: high
+    params:
+      drain_rate_multiplier: 8.0
+      min_pct: 2
+
+success_criteria:
+  min_completion_rate: 0.85
+  distribution: partition

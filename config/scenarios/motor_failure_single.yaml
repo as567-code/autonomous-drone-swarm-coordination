@@ -1,0 +1,26 @@
+name: motor_failure_single
+description: "Single motor failure on drone #8 at t=45s"
+num_agents: 20
+timeout_s: 300
+
+mission:
+  description: "Standard area search with motor failure injected"
+  waypoints:
+    - {lat: -35.3620, lon: 149.1640, alt: 30.0}
+    - {lat: -35.3630, lon: 149.1650, alt: 30.0}
+    - {lat: -35.3640, lon: 149.1660, alt: 30.0}
+    - {lat: -35.3650, lon: 149.1650, alt: 30.0}
+
+fault_events:
+  - type: motor
+    trigger_time_s: 45
+    duration_s: -1
+    target_agents: [8]
+    severity: high
+    params:
+      motor_id: 2
+      complete_failure: true
+
+success_criteria:
+  min_completion_rate: 0.90
+  distribution: partition

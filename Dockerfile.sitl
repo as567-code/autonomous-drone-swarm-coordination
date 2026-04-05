@@ -1,0 +1,28 @@
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV ARDUPILOT_HOME=/opt/ardupilot
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git python3 python3-pip python3-dev \
+    build-essential cmake pkg-config \
+    libxml2-dev libxslt1-dev \
+    libtool automake autoconf \
+    wget curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN git clone --recurse-submodules --depth 1 \
+    https://github.com/ArduPilot/ardupilot.git ${ARDUPILOT_HOME}
+
+WORKDIR ${ARDUPILOT_HOME}
+
+RUN Tools/environment_install/install-prereqs-ubuntu.sh -y || true
+RUN pip3 install --no-cache-dir pymavlink MAVProxy
+
+RUN ./waf configure --board sitl && ./waf copter
+
+EXPOSE 14550-14750/udp
+EXPOSE 5760-5960/tcp
+
+ENTRYPOINT ["python3", "Tools/autotest/sim_vehicle.py"]
+CMD ["-v", "ArduCopter", "--no-mavproxy"]

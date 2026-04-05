@@ -1,0 +1,52 @@
+swarm:
+  num_agents: 20
+  coordination_rate_hz: 10
+  telemetry_rate_hz: 4
+
+mavlink:
+  base_port: 14550
+  port_stride: 10
+  heartbeat_timeout_s: 5.0
+  reconnect_interval_s: 2.0
+  message_queue_size: 256
+
+navigation:
+  default_altitude_m: 30.0
+  min_separation_m: 5.0
+  max_speed_ms: 15.0
+  waypoint_acceptance_radius_m: 2.0
+  lookahead_s: 3.0
+
+policy:
+  obs_dim: 64
+  action_dim: 3
+  hidden_dims: [256, 256, 128]
+  learning_rate: 3.0e-4
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_epsilon: 0.2
+  entropy_coeff: 0.01
+  value_loss_coeff: 0.5
+  max_grad_norm: 0.5
+  num_epochs: 10
+  batch_size: 512
+  rollout_length: 128
+
+safety:
+  geofence_radius_m: 500.0
+  geofence_altitude_max_m: 120.0
+  collision_avoidance_radius_m: 8.0
+  emergency_battery_pct: 15.0
+  critical_battery_pct: 5.0
+  emergency_escalation_timeout_s: 10.0
+
+sitl:
+  ardupilot_home: "-35.363262,149.165237,584,0"
+  vehicle_type: "ArduCopter"
+  speedup: 1
+  startup_delay_s: 3.0
+  instance_dir_prefix: "drone"
+
+fault_injection:
+  enabled: false
+  seed: 42

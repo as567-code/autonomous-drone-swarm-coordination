@@ -1,0 +1,10 @@
+name: gps_denial
+description: "Complete GPS denial for selected drones"
+events:
+  - type: gps
+    trigger_time_s: 60
+    duration_s: 90
+    target_agents: [3, 7, 12]
+    severity: high
+    params:
+      mode: denial

@@ -1,0 +1,41 @@
+name: cascading_failure
+description: "Sequential multi-system failures: GPS then comms then motor"
+num_agents: 20
+timeout_s: 300
+
+mission:
+  description: "Patrol route with cascading faults injected over time"
+  waypoints:
+    - {lat: -35.3620, lon: 149.1645, alt: 30.0}
+    - {lat: -35.3635, lon: 149.1660, alt: 30.0}
+    - {lat: -35.3650, lon: 149.1645, alt: 30.0}
+    - {lat: -35.3635, lon: 149.1630, alt: 30.0}
+
+fault_events:
+  - type: gps
+    trigger_time_s: 30
+    duration_s: 60
+    target_agents: [5, 6]
+    severity: medium
+    params:
+      mode: drift
+      drift_rate_mps: 0.5
+  - type: comms
+    trigger_time_s: 60
+    duration_s: 45
+    target_agents: [10, 11, 12]
+    severity: high
+    params:
+      packet_loss_pct: 70
+  - type: motor
+    trigger_time_s: 90
+    duration_s: -1
+    target_agents: [15]
+    severity: critical
+    params:
+      motor_id: 1
+      thrust_reduction_pct: 80
+
+success_criteria:
+  min_completion_rate: 0.75
+  distribution: all

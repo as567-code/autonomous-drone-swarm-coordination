@@ -1,0 +1,11 @@
+name: comms_degraded
+description: "50% packet loss on all communications"
+events:
+  - type: comms
+    trigger_time_s: 30
+    duration_s: 120
+    target_agents: []
+    severity: medium
+    params:
+      packet_loss_pct: 50
+      latency_ms: 200

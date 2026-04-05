@@ -1,0 +1,11 @@
+name: motor_failure
+description: "Single motor failure on random drone"
+events:
+  - type: motor
+    trigger_time_s: 45
+    duration_s: -1
+    target_agents: [5]
+    severity: high
+    params:
+      motor_id: -1
+      complete_failure: true

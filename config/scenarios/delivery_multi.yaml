@@ -1,0 +1,21 @@
+name: delivery_multi
+description: "Multi-point delivery with unique routes per drone"
+num_agents: 20
+timeout_s: 400
+
+mission:
+  description: "Each drone delivers to 3 unique locations then returns home"
+  waypoints:
+    - {lat: -35.3615, lon: 149.1640, alt: 25.0, action: deliver}
+    - {lat: -35.3625, lon: 149.1655, alt: 25.0, action: deliver}
+    - {lat: -35.3635, lon: 149.1645, alt: 25.0, action: deliver}
+    - {lat: -35.3645, lon: 149.1660, alt: 25.0, action: deliver}
+    - {lat: -35.3620, lon: 149.1670, alt: 25.0, action: deliver}
+    - {lat: -35.3650, lon: 149.1635, alt: 25.0, action: deliver}
+
+success_criteria:
+  min_completion_rate: 0.90
+  distribution: partition
+
+environment:
+  wind_speed_ms: 2.0

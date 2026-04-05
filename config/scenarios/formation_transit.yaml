@@ -1,0 +1,21 @@
+name: formation_transit
+description: "V-formation transit over long distance (2km)"
+num_agents: 20
+timeout_s: 300
+
+mission:
+  description: "Leader-follower V-formation transit to target area"
+  formation: v_shape
+  waypoints:
+    - {lat: -35.3632, lon: 149.1652, alt: 40.0}
+    - {lat: -35.3550, lon: 149.1652, alt: 40.0}
+    - {lat: -35.3500, lon: 149.1700, alt: 40.0}
+    - {lat: -35.3450, lon: 149.1700, alt: 40.0}
+
+success_criteria:
+  min_completion_rate: 0.91
+  distribution: all
+
+environment:
+  wind_speed_ms: 8.0
+  wind_direction_deg: 270

@@ -1,0 +1,25 @@
+name: mass_rtl
+description: "Emergency recall of entire swarm mid-mission"
+num_agents: 20
+timeout_s: 120
+
+mission:
+  description: "All drones take off and begin mission, then mass RTL at t=60s"
+  waypoints:
+    - {lat: -35.3625, lon: 149.1650, alt: 30.0}
+    - {lat: -35.3645, lon: 149.1670, alt: 30.0}
+
+fault_events:
+  - type: comms
+    trigger_time_s: 60
+    duration_s: 5
+    severity: critical
+    params:
+      blackout: true
+
+success_criteria:
+  min_completion_rate: 0.50
+  distribution: all
+
+environment:
+  trigger_mass_rtl_at_s: 60

@@ -1,0 +1,26 @@
+name: comms_degraded
+description: "Mission with 50% packet loss injected at t=30s"
+num_agents: 20
+timeout_s: 300
+fault_profile: comms_degraded
+
+mission:
+  description: "Area search under degraded communications"
+  waypoints:
+    - {lat: -35.3620, lon: 149.1640, alt: 30.0}
+    - {lat: -35.3630, lon: 149.1660, alt: 30.0}
+    - {lat: -35.3640, lon: 149.1640, alt: 30.0}
+    - {lat: -35.3640, lon: 149.1660, alt: 30.0}
+
+fault_events:
+  - type: comms
+    trigger_time_s: 30
+    duration_s: 120
+    severity: medium
+    params:
+      packet_loss_pct: 50
+      latency_ms: 200
+
+success_criteria:
+  min_completion_rate: 0.85
+  distribution: partition

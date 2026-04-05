@@ -1,0 +1,23 @@
+name: obstacle_field
+description: "Navigate through field of no-fly zone obstacles"
+num_agents: 20
+timeout_s: 360
+
+mission:
+  description: "Transit from start to goal through obstacle field"
+  waypoints:
+    - {lat: -35.3615, lon: 149.1640, alt: 30.0}
+    - {lat: -35.3625, lon: 149.1650, alt: 35.0}
+    - {lat: -35.3635, lon: 149.1645, alt: 30.0}
+    - {lat: -35.3645, lon: 149.1660, alt: 35.0}
+    - {lat: -35.3655, lon: 149.1650, alt: 30.0}
+
+success_criteria:
+  min_completion_rate: 0.90
+  distribution: all
+
+environment:
+  no_fly_zones:
+    - {lat: -35.3625, lon: 149.1645, radius_m: 30}
+    - {lat: -35.3635, lon: 149.1655, radius_m: 25}
+    - {lat: -35.3645, lon: 149.1645, radius_m: 20}

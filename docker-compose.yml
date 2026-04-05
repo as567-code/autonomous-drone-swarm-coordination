@@ -1,0 +1,189 @@
+version: "3.8"
+
+x-sitl-common: &sitl-common
+  build:
+    context: .
+    dockerfile: Dockerfile.sitl
+  restart: "no"
+  network_mode: host
+
+services:
+  sitl-0:
+    <<: *sitl-common
+    container_name: sitl_drone_0
+    command: >
+      -v ArduCopter -I 0 --sysid 1
+      --out=udp:127.0.0.1:14550
+      --custom-location=-35.363262,149.165237,584,0
+      --no-mavproxy --speedup=1
+
+  sitl-1:
+    <<: *sitl-common
+    container_name: sitl_drone_1
+    command: >
+      -v ArduCopter -I 1 --sysid 2
+      --out=udp:127.0.0.1:14560
+      --custom-location=-35.363262,149.165337,584,0
+      --no-mavproxy --speedup=1
+
+  sitl-2:
+    <<: *sitl-common
+    container_name: sitl_drone_2
+    command: >
+      -v ArduCopter -I 2 --sysid 3
+      --out=udp:127.0.0.1:14570
+      --custom-location=-35.363262,149.165437,584,0
+      --no-mavproxy --speedup=1
+
+  sitl-3:
+    <<: *sitl-common
+    container_name: sitl_drone_3
+    command: >
+      -v ArduCopter -I 3 --sysid 4
+      --out=udp:127.0.0.1:14580
+      --custom-location=-35.363262,149.165537,584,0
+      --no-mavproxy --speedup=1
+
+  sitl-4:
+    <<: *sitl-common
+    container_name: sitl_drone_4
+    command: >
+      -v ArduCopter -I 4 --sysid 5
+      --out=udp:127.0.0.1:14590
+      --custom-location=-35.363262,149.165637,584,0
+      --no-mavproxy --speedup=1
+
+  sitl-5:
+    <<: *sitl-common
+    container_name: sitl_drone_5
+    command: >
+      -v ArduCopter -I 5 --sysid 6
+      --out=udp:127.0.0.1:14600
+      --custom-location=-35.363362,149.165237,584,0
+      --no-mavproxy --speedup=1
+
+  sitl-6:
+    <<: *sitl-common
+    container_name: sitl_drone_6
+    command: >
+      -v ArduCopter -I 6 --sysid 7
+      --out=udp:127.0.0.1:14610
+      --custom-location=-35.363362,149.165337,584,0
+      --no-mavproxy --speedup=1
+
+  sitl-7:
+    <<: *sitl-common
+    container_name: sitl_drone_7
+    command: >
+      -v ArduCopter -I 7 --sysid 8
+      --out=udp:127.0.0.1:14620
+      --custom-location=-35.363362,149.165437,584,0
+      --no-mavproxy --speedup=1
+
+  sitl-8:
+    <<: *sitl-common
+    container_name: sitl_drone_8
+    command: >
+      -v ArduCopter -I 8 --sysid 9
+      --out=udp:127.0.0.1:14630
+      --custom-location=-35.363362,149.165537,584,0
+      --no-mavproxy --speedup=1
+
+  sitl-9:
+    <<: *sitl-common
+    container_name: sitl_drone_9
+    command: >
+      -v ArduCopter -I 9 --sysid 10
+      --out=udp:127.0.0.1:14640
+      --custom-location=-35.363362,149.165637,584,0
+      --no-mavproxy --speedup=1
+
+  sitl-10:
+    <<: *sitl-common
+    container_name: sitl_drone_10
+    command: >
+      -v ArduCopter -I 10 --sysid 11
+      --out=udp:127.0.0.1:14650
+      --custom-location=-35.363462,149.165237,584,0
+      --no-mavproxy --speedup=1
+
+  sitl-11:
+    <<: *sitl-common
+    container_name: sitl_drone_11
+    command: >
+      -v ArduCopter -I 11 --sysid 12
+      --out=udp:127.0.0.1:14660
+      --custom-location=-35.363462,149.165337,584,0
+      --no-mavproxy --speedup=1
+
+  sitl-12:
+    <<: *sitl-common
+    container_name: sitl_drone_12
+    command: >
+      -v ArduCopter -I 12 --sysid 13
+      --out=udp:127.0.0.1:14670
+      --custom-location=-35.363462,149.165437,584,0
+      --no-mavproxy --speedup=1
+
+  sitl-13:
+    <<: *sitl-common
+    container_name: sitl_drone_13
+    command: >
+      -v ArduCopter -I 13 --sysid 14
+      --out=udp:127.0.0.1:14680
+      --custom-location=-35.363462,149.165537,584,0
+      --no-mavproxy --speedup=1
+
+  sitl-14:
+    <<: *sitl-common
+    container_name: sitl_drone_14
+    command: >
+      -v ArduCopter -I 14 --sysid 15
+      --out=udp:127.0.0.1:14690
+      --custom-location=-35.363462,149.165637,584,0
+      --no-mavproxy --speedup=1
+
+  sitl-15:
+    <<: *sitl-common
+    container_name: sitl_drone_15
+    command: >
+      -v ArduCopter -I 15 --sysid 16
+      --out=udp:127.0.0.1:14700
+      --custom-location=-35.363562,149.165237,584,0
+      --no-mavproxy --speedup=1
+
+  sitl-16:
+    <<: *sitl-common
+    container_name: sitl_drone_16
+    command: >
+      -v ArduCopter -I 16 --sysid 17
+      --out=udp:127.0.0.1:14710
+      --custom-location=-35.363562,149.165337,584,0
+      --no-mavproxy --speedup=1
+
+  sitl-17:
+    <<: *sitl-common
+    container_name: sitl_drone_17
+    command: >
+      -v ArduCopter -I 17 --sysid 18
+      --out=udp:127.0.0.1:14720
+      --custom-location=-35.363562,149.165437,584,0
+      --no-mavproxy --speedup=1
+
+  sitl-18:
+    <<: *sitl-common
+    container_name: sitl_drone_18
+    command: >
+      -v ArduCopter -I 18 --sysid 19
+      --out=udp:127.0.0.1:14730
+      --custom-location=-35.363562,149.165537,584,0
+      --no-mavproxy --speedup=1
+
+  sitl-19:
+    <<: *sitl-common
+    container_name: sitl_drone_19
+    command: >
+      -v ArduCopter -I 19 --sysid 20
+      --out=udp:127.0.0.1:14740
+      --custom-location=-35.363562,149.165637,584,0
+      --no-mavproxy --speedup=1

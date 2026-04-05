@@ -1,0 +1,24 @@
+name: perimeter_patrol
+description: "Continuous perimeter patrol around a facility boundary"
+num_agents: 20
+timeout_s: 360
+
+mission:
+  description: "Circular perimeter patrol with staggered starts"
+  formation: circle
+  waypoints:
+    - {lat: -35.3610, lon: 149.1650, alt: 35.0}
+    - {lat: -35.3620, lon: 149.1670, alt: 35.0}
+    - {lat: -35.3640, lon: 149.1675, alt: 35.0}
+    - {lat: -35.3655, lon: 149.1660, alt: 35.0}
+    - {lat: -35.3655, lon: 149.1640, alt: 35.0}
+    - {lat: -35.3640, lon: 149.1625, alt: 35.0}
+    - {lat: -35.3620, lon: 149.1630, alt: 35.0}
+    - {lat: -35.3610, lon: 149.1650, alt: 35.0}
+
+success_criteria:
+  min_completion_rate: 0.95
+  distribution: all
+
+environment:
+  wind_speed_ms: 5.0

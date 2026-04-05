@@ -1,0 +1,21 @@
+name: dynamic_retasking
+description: "Mid-mission waypoint changes at t=45s for half the swarm"
+num_agents: 20
+timeout_s: 300
+
+mission:
+  description: "Initial area search, then 10 drones retasked to new area"
+  waypoints:
+    - {lat: -35.3620, lon: 149.1640, alt: 30.0}
+    - {lat: -35.3630, lon: 149.1650, alt: 30.0}
+    - {lat: -35.3640, lon: 149.1660, alt: 30.0}
+    - {lat: -35.3625, lon: 149.1670, alt: 30.0}
+    - {lat: -35.3615, lon: 149.1660, alt: 30.0}
+
+success_criteria:
+  min_completion_rate: 0.88
+  distribution: partition
+
+environment:
+  retask_at_s: 45
+  retask_agents: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]

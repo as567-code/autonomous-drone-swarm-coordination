@@ -1,0 +1,28 @@
+name: leader_loss
+description: "Formation leader fails mid-mission, swarm must reorganize"
+num_agents: 20
+timeout_s: 300
+
+mission:
+  description: "V-formation transit where leader drone loses comms at t=60s"
+  formation: v_shape
+  waypoints:
+    - {lat: -35.3632, lon: 149.1652, alt: 35.0}
+    - {lat: -35.3580, lon: 149.1680, alt: 35.0}
+    - {lat: -35.3530, lon: 149.1680, alt: 35.0}
+
+fault_events:
+  - type: comms
+    trigger_time_s: 60
+    duration_s: -1
+    target_agents: [1]
+    severity: critical
+    params:
+      blackout: true
+
+success_criteria:
+  min_completion_rate: 0.85
+  distribution: all
+
+environment:
+  wind_speed_ms: 4.0

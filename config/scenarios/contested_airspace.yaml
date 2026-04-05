@@ -1,0 +1,35 @@
+name: contested_airspace
+description: "Geofence violations and emergency response under pressure"
+num_agents: 20
+timeout_s: 240
+
+mission:
+  description: "Mission near geofence boundary with sensor faults causing drift"
+  waypoints:
+    - {lat: -35.3610, lon: 149.1650, alt: 30.0}
+    - {lat: -35.3600, lon: 149.1660, alt: 30.0}
+    - {lat: -35.3595, lon: 149.1650, alt: 30.0}
+    - {lat: -35.3600, lon: 149.1640, alt: 30.0}
+
+fault_events:
+  - type: gps
+    trigger_time_s: 30
+    duration_s: 60
+    target_agents: [2, 4, 6]
+    severity: high
+    params:
+      mode: spoofing
+      offset_lat: 0.002
+      offset_lon: 0.001
+  - type: sensor
+    trigger_time_s: 45
+    duration_s: 90
+    target_agents: [8, 9, 10]
+    severity: medium
+    params:
+      imu_noise_std: 2.0
+      baro_offset_m: 15.0
+
+success_criteria:
+  min_completion_rate: 0.75
+  distribution: all

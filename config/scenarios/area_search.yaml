@@ -1,0 +1,26 @@
+name: area_search
+description: "Grid search of a 400m x 400m rectangular area with 20 drones"
+num_agents: 20
+timeout_s: 300
+
+mission:
+  description: "Systematic grid coverage using lawnmower pattern"
+  formation: null
+  waypoints:
+    - {lat: -35.3620, lon: 149.1640, alt: 30.0}
+    - {lat: -35.3620, lon: 149.1660, alt: 30.0}
+    - {lat: -35.3630, lon: 149.1660, alt: 30.0}
+    - {lat: -35.3630, lon: 149.1640, alt: 30.0}
+    - {lat: -35.3640, lon: 149.1640, alt: 30.0}
+    - {lat: -35.3640, lon: 149.1660, alt: 30.0}
+    - {lat: -35.3650, lon: 149.1660, alt: 30.0}
+    - {lat: -35.3650, lon: 149.1640, alt: 30.0}
+
+success_criteria:
+  min_completion_rate: 0.91
+  distribution: partition
+  max_time_s: 300
+
+environment:
+  wind_speed_ms: 3.0
+  wind_direction_deg: 180
